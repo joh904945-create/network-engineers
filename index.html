@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>NetEng | مستكشف البروتوكولات — مهندسو الشبكات</title><meta name="description" content="NetEng — مستكشف البروتوكولات: موقع عربي مجاني لتعلم بروتوكولات الشبكات بالحركة، دروس واختبارات تفاعلية لمهندسي الشبكات."><meta name="keywords" content="NetEng, network engineers, مهندسو الشبكات, بروتوكولات, TCP, DNS, TLS, شبكات">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#031714; --bg2:#06231f; --panel:#082b26; --panel2:#0a352e; --line:#14534a;
+  --ink:#eafff8; --muted:#9fd8cb; --dim:#6fae9f;
+  --teal:#14e0b8; --emerald:#10b981; --amber:#ffb020; --orange:#ff7a1a; --red:#ff6b6b;
+  --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:
+  radial-gradient(900px 500px at 85% -10%,rgba(255,176,32,.16),transparent 60%),
+  radial-gradient(1000px 600px at 0% 0%,rgba(20,224,184,.18),transparent 55%),
+  linear-gradient(180deg,var(--bg2),var(--bg) 420px);
+  color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3,.brand{font-family:"Cairo",sans-serif;line-height:1.25}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:42px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.mono{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:embed}
+.wrap{max-width:1280px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(3,23,20,.86);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),var(--emerald) 55%,var(--amber));color:#03211b;font-size:1.25rem;box-shadow:0 0 24px rgba(20,224,184,.45)}
+nav.main{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+nav.main a{color:var(--muted);text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:700;min-height:42px;display:inline-flex;align-items:center}
+nav.main a:hover{background:var(--panel2);color:var(--ink)}
+.free-badge{background:linear-gradient(90deg,var(--amber),var(--orange));color:#2a1500;font-weight:900;border-radius:999px;padding:7px 16px;box-shadow:0 0 22px rgba(255,150,20,.45)}
+.hero{padding:44px 0 26px;display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:center}
+.hero h1{font-size:clamp(2rem,5.4vw,3.6rem);margin:0 0 12px;font-weight:900}
+.hero h1 .glow{color:var(--teal);text-shadow:0 0 26px rgba(20,224,184,.55)}
+.hero h1 .warm{color:var(--amber);text-shadow:0 0 26px rgba(255,176,32,.5)}
+.hero p.lead{color:var(--muted);font-size:1.13rem;margin:0 0 20px;max-width:62ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:11px 22px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(90deg,var(--emerald),var(--teal));color:#02231c;border:none;box-shadow:0 8px 28px rgba(16,185,129,.4)}
+.btn.warm{background:linear-gradient(90deg,var(--amber),var(--orange));color:#2a1500;border:none;box-shadow:0 8px 28px rgba(255,140,20,.35)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.stat b{font-family:"Cairo";font-size:1.9rem;display:block;color:var(--teal)}
+.stat.amber b{color:var(--amber)}
+.stat span{color:var(--muted);font-weight:700}
+section{padding:30px 0}
+.sec-head{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head h2{margin:0;font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:900}
+.sec-head p{margin:0;color:var(--muted)}
+.progress-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.progress-card .grow{flex:1;min-width:220px}
+.bar{height:12px;background:#04201b;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--emerald),var(--teal),var(--amber));border-radius:999px;transition:width .6s ease;box-shadow:0 0 14px rgba(20,224,184,.6)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+#layerChips{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
+.search{flex:1;min-width:min(230px,100%);display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+.search input{flex:1;background:none;border:none;outline:none;min-height:42px;color:var(--ink)}
+.search input::placeholder{color:var(--dim)}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 18px;font-weight:800;color:var(--muted)}
+.chip.on{background:linear-gradient(90deg,var(--emerald),var(--teal));color:#02231c;border:none}
+.layer-title{display:flex;align-items:center;gap:12px;margin:26px 0 12px}
+.layer-title .tag{font-family:"IBM Plex Mono";background:rgba(255,176,32,.14);color:var(--amber);border:1px solid rgba(255,176,32,.45);padding:3px 12px;border-radius:999px;font-weight:600}
+.layer-title h3{margin:0;font-size:1.25rem}
+.layer-title .mini-bar{flex:1;max-width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(258px,100%),1fr));gap:14px}
+.card{text-align:start;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px;width:100%;transition:transform .15s,border-color .15s,box-shadow .15s;position:relative}
+.card:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 0 1px rgba(20,224,184,.25)}
+.card.active{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 14px 34px rgba(0,0,0,.4)}
+.card .row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.card .pname{font-family:"IBM Plex Mono";font-weight:600;font-size:1.18rem;color:var(--teal);direction:ltr}
+.card .port{margin-inline-start:auto;font-family:"IBM Plex Mono";font-size:.78rem;color:var(--amber);border:1px solid rgba(255,176,32,.4);border-radius:999px;padding:2px 10px;direction:ltr}
+.card h4{margin:0 0 4px;font-family:"Cairo";font-size:1.02rem}
+.card p{margin:0;color:var(--muted);font-size:.94rem}
+.card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--dim);font-size:.86rem;font-weight:700}
+.done-mark{color:var(--amber);font-weight:900}
+.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:34px;text-align:center;color:var(--muted)}
+/* Lesson */
+.lesson-shell{background:linear-gradient(170deg,#09302a,#06231f);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.lesson-head{padding:22px 24px 6px;display:flex;gap:16px;flex-wrap:wrap;align-items:start}
+.lesson-head h2{margin:0;font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:900}
+.lesson-head h2 .mono{color:var(--teal)}
+.lesson-head p{color:var(--muted);margin:6px 0 0;max-width:75ch}
+.meta-tags{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
+.meta-tags span{border:1px solid var(--line);background:rgba(0,0,0,.25);border-radius:999px;padding:5px 14px;font-weight:800;color:var(--muted)}
+.meta-tags .free{color:var(--amber);border-color:rgba(255,176,32,.5)}
+.tabs{display:flex;gap:8px;padding:14px 24px 0}
+.tab{border:1px solid var(--line);background:transparent;border-radius:12px 12px 0 0;border-bottom:none;padding:10px 22px;font-weight:900;color:var(--muted)}
+.tab.on{background:rgba(20,224,184,.14);color:var(--teal)}
+.stage{position:relative;margin:0 24px;border:1px solid var(--line);border-radius:0 16px 16px 16px;background:
+  linear-gradient(rgba(20,224,184,.06) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(20,224,184,.06) 1px,transparent 1px),
+  radial-gradient(600px 300px at 50% 0%,rgba(255,176,32,.08),transparent),#04201b;
+  background-size:34px 34px,34px 34px,auto,auto;height:340px;overflow:hidden}
+.stage svg.wires{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);text-align:center;width:118px;z-index:2}
+.node .box{width:64px;height:64px;margin:0 auto;border-radius:18px;display:grid;place-items:center;font-size:1.9rem;background:linear-gradient(160deg,#0d443a,#072a24);border:1.5px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.45);transition:border-color .2s,box-shadow .2s}
+.node.hot .box{border-color:var(--amber);box-shadow:0 0 26px rgba(255,176,32,.55)}
+.node b{display:block;margin-top:7px;font-family:"Cairo";font-size:.95rem}
+.node small{color:var(--dim);font-family:"IBM Plex Mono";direction:ltr;display:block;font-size:.72rem}
+.packet-dot{position:absolute;width:26px;height:26px;margin:-13px;border-radius:9px;background:linear-gradient(135deg,var(--amber),var(--orange));box-shadow:0 0 24px rgba(255,150,20,.85);z-index:3;display:grid;place-items:center;font-size:.8rem;color:#2a1500;font-weight:900;transition:opacity .2s}
+.packet-tag{position:absolute;transform:translate(-50%,-190%);background:#02120f;border:1px solid var(--amber);color:var(--amber);font-family:"IBM Plex Mono";font-size:.72rem;padding:2px 10px;border-radius:999px;white-space:nowrap;z-index:3;direction:ltr;max-width:90%}
+.seq{position:relative;margin:0 24px;border:1px solid var(--line);border-radius:0 16px 16px 16px;background:#04201b;padding:18px;display:none}
+.seq.show{display:block}
+.seq-cols{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-family:"Cairo";font-weight:800;margin-bottom:6px}
+.seq-cols span{color:var(--teal)}
+.seq-row{position:relative;height:52px}
+.seq-row::before,.seq-row::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(20,224,184,.18)}
+.seq-row button{position:absolute;top:50%;transform:translateY(-50%);background:none;border:none;padding:0;min-height:44px;width:100%}
+.seq-line{position:absolute;top:50%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--emerald),var(--amber))}
+.seq-line::after{content:"";position:absolute;top:50%;border:6px solid transparent}
+.seq-line.r::after{right:-4px;transform:translate(50%,-50%);border-left-color:var(--amber)}
+.seq-line.l::after{left:-4px;transform:translate(-50%,-50%);border-right-color:var(--emerald)}
+.seq-label{position:absolute;top:2px;transform:translateX(-50%);font-family:"IBM Plex Mono";font-size:.74rem;color:var(--muted);white-space:nowrap;direction:ltr;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+.seq-row.sel .seq-label{color:var(--amber);font-weight:600}
+.controls{display:flex;align-items:center;gap:10px;padding:16px 24px;flex-wrap:wrap}
+.ctl{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);font-size:1.1rem;display:grid;place-items:center}
+.ctl.play{background:linear-gradient(135deg,var(--emerald),var(--teal));color:#02231c;border:none;box-shadow:0 0 24px rgba(20,224,184,.5);font-size:1.25rem}
+.segments{display:flex;gap:6px;flex:1;min-width:160px}
+.segments i{flex:1;height:9px;border-radius:99px;background:#0a352e;border:1px solid var(--line);cursor:pointer}
+.segments i.done{background:var(--emerald)}
+.segments i.now{background:linear-gradient(90deg,var(--amber),var(--orange));box-shadow:0 0 12px rgba(255,150,20,.7)}
+select.speed{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:800;min-height:44px}
+.step-info{margin:0 24px 20px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.step-info .k{color:var(--amber);font-weight:900;font-family:"IBM Plex Mono";direction:ltr;display:inline-block}
+.step-info h3{margin:2px 0 6px;font-size:1.3rem}
+.step-info h3 .mono{color:var(--teal);font-size:1.1rem}
+.step-info p{margin:0;color:var(--muted);font-size:1.03rem}
+.lesson-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 4px;font-size:1.2rem}
+.panel .sub{color:var(--dim);margin:0 0 14px;font-size:.92rem}
+.pkt-list{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow:auto;padding-inline-end:2px}
+.pkt{display:flex;gap:12px;align-items:center;text-align:start;width:100%;background:#06231f;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.pkt:hover{border-color:var(--teal)}
+.pkt.sel{border-color:var(--amber);background:rgba(255,176,32,.08)}
+.pkt .num{font-family:"IBM Plex Mono";color:var(--dim);direction:ltr}
+.pkt .dir{font-size:1.05rem;color:var(--amber)}
+.pkt .lab{font-family:"IBM Plex Mono";direction:ltr;font-weight:600;color:var(--ink);font-size:.92rem;overflow-wrap:anywhere}
+.pkt .who{margin-inline-start:auto;color:var(--dim);font-size:.82rem;white-space:nowrap}
+.field-row{display:flex;gap:12px;padding:9px 12px;border-radius:10px;border:1px solid transparent;cursor:pointer;align-items:baseline;width:100%;background:none;text-align:start;min-height:44px}
+.field-row:hover,.field-row.hl{background:rgba(20,224,184,.1);border-color:var(--line)}
+.field-row .fname{font-family:"IBM Plex Mono";direction:ltr;color:var(--teal);font-weight:600;min-width:38%;overflow-wrap:anywhere}
+.field-row .fval{font-family:"IBM Plex Mono";direction:ltr;color:var(--ink);overflow-wrap:anywhere}
+.hexdump{margin-top:14px;background:#02120f;border:1px solid var(--line);border-radius:14px;padding:14px;direction:ltr;font-family:"IBM Plex Mono";font-size:.83rem;line-height:1.9;overflow-x:auto;white-space:nowrap}
+.hexdump .off{color:var(--dim)}
+.hexdump .b{padding:1px 3px;border-radius:4px;color:#b9f5e6;cursor:pointer}
+.hexdump .b.hl{background:var(--amber);color:#2a1500;font-weight:600}
+.hexdump .asc{color:var(--dim)}
+/* Exam */
+.exam-shell{background:linear-gradient(170deg,#0a2e22,#06231f);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.exam-top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.exam-top select{max-width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:800;min-height:46px}
+.score-pill{margin-inline-start:auto;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.5);color:var(--amber);border-radius:999px;padding:8px 18px;font-weight:900}
+.scenario{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:18px}
+.scenario p{margin:0;color:var(--muted)}
+.exam-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.exam-cols h3{margin:0 0 12px}
+.pool{display:flex;flex-direction:column;gap:9px}
+.pool button,.answer li{background:#06231f;border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:start;font-family:"IBM Plex Mono";direction:ltr;font-weight:600;overflow-wrap:anywhere}
+.pool button:hover{border-color:var(--amber)}
+.pool button:disabled{opacity:.32;cursor:default}
+.answer{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;counter-reset:ans}
+.answer li{display:flex;gap:12px;align-items:center}
+.answer li::before{counter-increment:ans;content:counter(ans);background:linear-gradient(135deg,var(--emerald),var(--teal));color:#02231c;font-weight:900;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none}
+.answer li.ok{border-color:var(--emerald);background:rgba(16,185,129,.12)}
+.answer li.bad{border-color:var(--red);background:rgba(255,107,107,.1)}
+.answer .rm{margin-inline-start:auto;background:none;border:none;color:var(--dim);font-size:1.05rem;min-width:40px;min-height:40px}
+.answer-empty{border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--dim)}
+.exam-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.result{margin-top:18px;display:none}
+.result.show{display:block}
+.result .big{font-family:"Cairo";font-size:1.7rem;font-weight:900}
+.explain-list{margin:12px 0 0;padding-inline-start:22px;color:var(--muted)}
+.explain-list li{margin-bottom:8px}
+.explain-list .mono{color:var(--teal);font-weight:600}
+.keys{display:flex;gap:10px;flex-wrap:wrap;color:var(--dim);font-size:.9rem;margin-top:14px}
+kbd{background:#0a352e;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:1px 9px;font-family:"IBM Plex Mono";color:var(--ink)}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:30px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(0,0,0,.3)}
+.foot{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.foot .dev{font-family:"Cairo";font-weight:900;font-size:1.15rem}
+.foot p{margin:2px 0 0;color:var(--dim)}
+.wa{margin-inline-start:auto;background:linear-gradient(90deg,#16a34a,#22c55e);color:#04150a;font-weight:900;text-decoration:none;border-radius:14px;padding:13px 24px;display:inline-flex;gap:9px;align-items:center;box-shadow:0 8px 26px rgba(34,197,94,.35)}
+.toast{position:fixed;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translate(-50%,90px);background:#0a352e;border:1px solid var(--amber);color:var(--ink);border-radius:14px;padding:13px 24px;font-weight:800;z-index:90;transition:transform .35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:28px}
+  .lesson-grid,.exam-cols{grid-template-columns:minmax(0,1fr)}
+  .stage{height:300px;margin:0 12px}.seq{margin:0 12px}
+  .lesson-head,.tabs,.controls{padding-inline:14px}
+  .step-info{margin-inline:12px}
+  .node{width:84px}.node .box{width:50px;height:50px;font-size:1.45rem;border-radius:14px}
+  .node b{font-size:.82rem}.node small{font-size:.62rem}
+  nav.main{order:3;width:100%}
+  .meta-tags{margin-inline-start:0}
+  .pkt .who{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap topbar">
+    <div class="brand"><span class="logo">🛰️</span> مستكشف البروتوكولات</div>
+    <nav class="main" aria-label="التنقل الرئيسي">
+      <a href="#catalog">📚 الدروس</a>
+      <a href="#lesson">🎬 المحاكاة</a>
+      <a href="#exam">📝 الاختبارات</a>
+    </nav>
+    <span class="free-badge">مجاني ١٠٠٪ — بلا حساب</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" aria-label="مقدمة">
+    <div>
+      <h1>شاهد البروتوكولات <span class="glow">وهي تتحرك</span>،<br>وافهم الشبكة <span class="warm">حزمةً حزمة</span></h1>
+      <p class="lead">منصة عربية تفاعلية لتعليم بروتوكولات الشبكات: اختر أي بروتوكول، شغّل المحاكاة، وتتبّع الحزم وهي تسافر بين جهازك والراوتر ومزود الخدمة والخادم، ثم افتح كل حزمة واقرأ ترويستها وبايتاتها بنفسك. كل الدروس والاختبارات مفتوحة ومجانية بالكامل.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#lesson">▶ ابدأ أول درس</a>
+        <a class="btn warm" href="#exam">📝 جرّب اختبارًا</a>
+        <a class="btn" href="#catalog">تصفح ٢٠ بروتوكولًا</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statProtos">٢٠</b><span>درس بروتوكول مفتوح</span></div>
+      <div class="stat amber"><b id="statPackets">٠</b><span>حزمة مشروحة بالعربية</span></div>
+      <div class="stat amber"><b>٠ ر.س</b><span>السعر — مجاني دائمًا</span></div>
+      <div class="stat"><b id="statDone">٠٪</b><span>تقدمك في هذه الجلسة</span></div>
+    </div>
+  </section>
+
+  <section id="catalog" aria-label="فهرس البروتوكولات">
+    <div class="sec-head">
+      <h2>فهرس البروتوكولات</h2>
+      <p>مرتبة حسب طبقات OSI — اضغط أي بطاقة لفتح درسها فورًا، كل شيء مفتوح.</p>
+    </div>
+    <div class="progress-card">
+      <strong>🏆 تقدمك الكلي</strong>
+      <div class="grow"><div class="bar" role="progressbar" aria-label="نسبة إكمال الدروس" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallBarWrap"><i id="overallBar"></i></div></div>
+      <span id="overallText" class="mono">0 / 20</span>
+    </div>
+    <div class="tools">
+      <label class="search">🔍 <input id="searchInput" type="search" placeholder="ابحث باسم البروتوكول أو وظيفته… ( / )" aria-label="بحث في البروتوكولات"></label>
+      <div id="layerChips" role="group" aria-label="تصفية حسب الطبقة"></div>
+    </div>
+    <div id="catalogBody"></div>
+  </section>
+
+  <section id="lesson" aria-label="درس تفاعلي">
+    <div class="sec-head">
+      <h2>الدرس التفاعلي</h2>
+      <p>شغّل، أوقف، تقدّم خطوة خطوة، واضغط أي حزمة لفحصها.</p>
+    </div>
+    <div class="lesson-shell">
+      <div class="lesson-head">
+        <div>
+          <h2><span class="mono" id="lesName">HTTP</span> — <span id="lesTitle"></span></h2>
+          <p id="lesDesc"></p>
+        </div>
+        <div class="meta-tags">
+          <span id="lesLayer"></span><span class="mono" id="lesPort"></span>
+          <span id="lesSteps"></span><span class="free">🔓 مفتوح مجانًا</span>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="طريقة العرض">
+        <button class="tab on" id="tabNet" role="tab" aria-selected="true">🌐 الشبكة</button>
+        <button class="tab" id="tabSeq" role="tab" aria-selected="false">↕ مخطط التسلسل</button>
+      </div>
+      <div class="stage" id="stage" dir="ltr">
+        <svg class="wires" id="wires" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="nodes"></div>
+        <div class="packet-dot" id="packetDot" aria-hidden="true">✉</div>
+        <div class="packet-tag" id="packetTag"></div>
+      </div>
+      <div class="seq" id="seqView" dir="ltr" aria-label="مخطط تسلسل الرسائل"></div>
+      <div class="controls">
+        <button class="ctl play" id="btnPlay" aria-label="تشغيل أو إيقاف">▶</button>
+        <button class="ctl" id="btnPrev" aria-label="الخطوة السابقة">⏮</button>
+        <button class="ctl" id="btnNext" aria-label="الخطوة التالية">⏭</button>
+        <div class="segments" id="segments" aria-label="تقدم الدرس"></div>
+        <label class="mono" style="color:var(--muted)">speed
+          <select class="speed" id="speedSel" aria-label="سرعة التشغيل">
+            <option value="0.5">0.5×</option><option value="1" selected>1×</option>
+            <option value="1.75">1.75×</option><option value="2.75">2.75×</option>
+          </select></label>
+        <button class="ctl" id="btnRestart" aria-label="إعادة الدرس من البداية">↺</button>
+      </div>
+      <div class="step-info" aria-live="polite">
+        <span class="k" id="stepK"></span>
+        <h3 id="stepTitle"></h3>
+        <p id="stepText"></p>
+      </div>
+    </div>
+
+    <div class="lesson-grid">
+      <div class="panel">
+        <h3>📦 قائمة الحزم</h3>
+        <p class="sub">كل رسالة في هذا الدرس — اضغط أي حزمة لفحص ترويستها وبايتاتها.</p>
+        <div class="pkt-list" id="pktList"></div>
+      </div>
+      <div class="panel" id="inspector">
+        <h3>🔬 مفتش الحزمة</h3>
+        <p class="sub" id="inspSub">حقول الترويسة مفكوكة، ومزامنة مع تفريغ البايتات (Hex) أسفلها — مرّر أو اضغط أي حقل.</p>
+        <div id="fields"></div>
+        <div class="hexdump" id="hexdump" aria-label="تفريغ ست عشري للحزمة"></div>
+      </div>
+    </div>
+    <div class="keys">
+      <span><kbd>Space</kbd> تشغيل/إيقاف</span>
+      <span><kbd>←</kbd><kbd>→</kbd> تنقل بين الخطوات</span>
+      <span><kbd>/</kbd> بحث</span>
+      <span><kbd>E</kbd> الانتقال للاختبار</span>
+      <span><kbd>R</kbd> إعادة الدرس</span>
+    </div>
+  </section>
+
+  <section id="exam" aria-label="وضع الاختبار">
+    <div class="sec-head">
+      <h2>وضع الاختبار 🎯</h2>
+      <p>رتّب رسائل البروتوكول بالترتيب الصحيح لبناء التسلسل كاملًا — مجاني وبلا حدود.</p>
+    </div>
+    <div class="exam-shell">
+      <div class="exam-top">
+        <label for="examSel" style="font-weight:900">اختر سيناريو:</label>
+        <select id="examSel" aria-label="اختيار سيناريو الاختبار"></select>
+        <button class="btn" id="btnShuffle" type="button">🔀 سيناريو عشوائي</button>
+        <span class="score-pill" id="bestScore">أفضل نتيجة: —</span>
+      </div>
+      <div class="scenario"><p id="scenarioText"></p></div>
+      <div class="exam-cols">
+        <div>
+          <h3>🧩 الرسائل المتاحة</h3>
+          <div class="pool" id="pool"></div>
+        </div>
+        <div>
+          <h3>🏗️ التسلسل الذي تبنيه</h3>
+          <ol class="answer" id="answer"></ol>
+          <div class="answer-empty" id="answerEmpty">اضغط الرسائل من القائمة المجاورة بالترتيب الذي تحدث به فعلًا على الشبكة.</div>
+        </div>
+      </div>
+      <div class="exam-actions">
+        <button class="btn warm" id="btnCheck" type="button">✔ تحقق من إجابتي</button>
+        <button class="btn" id="btnUndo" type="button">↩ تراجع عن آخر رسالة</button>
+        <button class="btn" id="btnExamReset" type="button">↺ إعادة خلط الرسائل</button>
+      </div>
+      <div class="result" id="examResult" aria-live="polite"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="dev">𝙴𝚗𝚐.𝙰𝙷𝙼𝙴𝙳🛡</div>
+      <p>مستكشف البروتوكولات — محتوى تعليمي عربي أصلي، مجاني بالكامل للجميع.</p>
+    </div>
+    <a class="wa" href="https://wa.me/967779802196" target="_blank" rel="noopener">💬 تواصل واتساب مع المطوّر</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============ البيانات: محتوى تعليمي عربي أصلي ============
+   كل رسالة: [من, إلى, العنوان, الشرح, "الحقل: القيمة|الحقل: القيمة"]
+   العقد: 0 العميل، 1 الراوتر/البوابة، 2 مزود الخدمة/الوسيط، 3 الخادم */
+var LAYERS={2:"طبقة ربط البيانات",3:"طبقة الشبكة",4:"طبقة النقل",6:"طبقة العرض والأمان",7:"طبقة التطبيقات"};
+var PROTOS=[
+{id:"http",n:"HTTP",ar:"بروتوكول نقل النص التشعبي",layer:7,port:"80/TCP",icon:"🌐",
+ desc:"لغة المتصفحات والخوادم: طلبات وردود نصية واضحة تحمل صفحات الويب وبيانات التطبيقات.",
+ ends:["المتصفح","الراوتر المنزلي","مزود الخدمة","خادم الويب"],ips:["192.168.1.10","192.168.1.1","ISP","203.0.113.10"],
+ goal:"أنت تفتح موقعًا عاديًا عبر HTTP. رتّب ما يحدث من كتابة العنوان حتى ظهور الصفحة.",
+ msgs:[
+ [0,3,"DNS Query (prerequisite)","قبل أي طلب HTTP يحتاج المتصفح عنوان IP الخاص بالموقع، فيسأل خادم DNS عن الاسم ويحصل على العنوان الرقمي.","Type: A|Name: example.com|Transport: UDP/53"],
+ [0,3,"TCP SYN","يفتح المتصفح اتصال TCP مع الخادم على المنفذ 80، ويبدأ المصافحة الثلاثية بحزمة SYN تحمل رقم تسلسل ابتدائي.","Dst Port: 80|Flags: SYN|Seq: 1000"],
+ [3,0,"TCP SYN-ACK","يرد الخادم بقبول الاتصال: يؤكد رقم العميل ويقترح رقم تسلسله الخاص، فتصبح القناة جاهزة تقريبًا.","Src Port: 80|Flags: SYN, ACK|Seq: 5000|Ack: 1001"],
+ [0,3,"GET / HTTP/1.1","يرسل المتصفح الطلب نفسه: الطريقة GET والمسار / وإصدار البروتوكول، مع ترويسات مثل Host ونوع المتصفح.","Method: GET|Path: /|Host: example.com|User-Agent: Browser"],
+ [3,0,"HTTP/1.1 200 OK","يرد الخادم برمز الحالة 200 أي نجاح، ثم ترويسات تصف المحتوى، ثم جسم الصفحة HTML الذي سيرسمه المتصفح.","Status: 200 OK|Content-Type: text/html|Content-Length: 1256"],
+ [0,3,"GET /style.css","يكتشف المتصفح أثناء قراءة الصفحة أنه يحتاج ملفات إضافية، فيطلبها واحدًا تلو الآخر أو بالتوازي.","Method: GET|Path: /style.css|Accept: text/css"],
+ [3,0,"200 OK + CSS body","تصل ملفات التنسيق والصور والسكربتات، ويكتمل رسم الصفحة أمامك. لاحظ أن كل هذا يسافر مكشوفًا بلا تشفير.","Status: 200 OK|Content-Type: text/css|Cache-Control: max-age=3600"]]},
+{id:"https",n:"HTTPS / TLS",ar:"الويب المشفر ومصافحة TLS",layer:6,port:"443/TCP",icon:"🔒",
+ desc:"HTTP داخل نفق مشفر: مصافحة TLS تتحقق من هوية الخادم وتتفق على مفاتيح، ثم تسافر البيانات محمية.",
+ ends:["المتصفح","الراوتر المنزلي","مزود الخدمة","خادم آمن"],ips:["192.168.1.10","192.168.1.1","ISP","203.0.113.20"],
+ goal:"تفتح موقعًا بنكيًا عبر HTTPS. رتّب خطوات المصافحة والطلب المشفر.",
+ msgs:[
+ [0,3,"TCP SYN → 443","كبداية أي اتصال ويب، تُفتح قناة TCP لكن على المنفذ 443 المخصص للويب المشفر.","Dst Port: 443|Flags: SYN"],
+ [0,3,"TLS ClientHello","يعرض المتصفح إصدارات TLS وخوارزميات التشفير التي يدعمها، ويرسل رقمًا عشوائيًا واسم الموقع المطلوب SNI.","Version: TLS 1.3|Cipher Suites: AES-GCM, ChaCha20|SNI: bank.example"],
+ [3,0,"TLS ServerHello + Certificate","يختار الخادم الخوارزمية ويرسل شهادته الرقمية الموقعة من جهة اعتماد، ليثبت أنه صاحب الموقع فعلًا.","Chosen Cipher: TLS_AES_256_GCM|Certificate: X.509|Issuer: CA"],
+ [0,3,"Key Share / Finished","يتحقق المتصفح من الشهادة، ويشتق الطرفان مفاتيح جلسة سرية دون إرسالها أبدًا على الشبكة، ثم يؤكد كل طرف نجاح المصافحة.","Key Exchange: ECDHE x25519|Finished: verified"],
+ [0,3,"Encrypted GET /account","الآن يُرسل طلب HTTP نفسه لكن مشفرًا بالكامل؛ من يتنصت على الطريق يرى بايتات مبهمة فقط.","Record: Application Data|Length: 214|Ciphertext: 9f 3a …"],
+ [3,0,"Encrypted 200 OK","يرد الخادم بالصفحة مشفرة، ويفك المتصفح التشفير بمفتاح الجلسة ويعرضها مع أيقونة القفل.","Record: Application Data|Length: 1408|MAC: valid"]]},
+{id:"tcp",n:"TCP",ar:"النقل الموثوق والمصافحة الثلاثية",layer:4,port:"—",icon:"🤝",
+ desc:"بروتوكول نقل يضمن وصول كل بايت بالترتيب: مصافحة، أرقام تسلسل، تأكيدات، وإعادة إرسال عند الضياع.",
+ ends:["العميل","الراوتر","مزود الخدمة","الخادم"],ips:["10.0.0.5","10.0.0.1","ISP","198.51.100.7"],
+ goal:"تطبيق يفتح اتصال TCP ويرسل بيانات ثم يغلقه. رتّب الحزم.",
+ msgs:[
+ [0,3,"SYN  Seq=100","يبدأ العميل المصافحة: «أريد الاتصال، وسأبدأ ترقيم بايتاتي من 100».","Flags: SYN|Seq: 100|Window: 64240"],
+ [3,0,"SYN-ACK  Seq=300 Ack=101","يوافق الخادم ويؤكد استلام رقم العميل مضيفًا واحدًا، ويعلن رقم بدايته هو 300.","Flags: SYN, ACK|Seq: 300|Ack: 101"],
+ [0,3,"ACK  Ack=301","يؤكد العميل رقم الخادم، وبذلك اكتملت المصافحة الثلاثية وصار الاتصال قائمًا.","Flags: ACK|Ack: 301|State: ESTABLISHED"],
+ [0,3,"PSH-ACK  Data 500B","ترسل البيانات مع رقم تسلسل يحدد موقعها في التيار، ليعيد المستقبل ترتيبها لو وصلت مبعثرة.","Flags: PSH, ACK|Seq: 101|Len: 500"],
+ [3,0,"ACK  Ack=601","يؤكد الخادم استلام البايتات حتى 600 ويطلب التالي، فتتحرر ذاكرة الإرسال عند العميل.","Flags: ACK|Ack: 601|Window: 65535"],
+ [0,3,"FIN-ACK","انتهت البيانات؛ يرسل العميل FIN لإغلاق جهته من الاتصال بأدب.","Flags: FIN, ACK|Seq: 601"],
+ [3,0,"ACK + FIN","يؤكد الخادم الإغلاق ثم يغلق جهته هو أيضًا، وينتهي الاتصال دون فقدان أي بايت.","Flags: FIN, ACK|Ack: 602"]]},
+{id:"udp",n:"UDP",ar:"النقل السريع بلا مصافحة",layer:4,port:"—",icon:"⚡",
+ desc:"أبسط بروتوكولات النقل: يرسل الحزم فورًا دون اتصال أو تأكيد، مثالي للصوت والفيديو والألعاب.",
+ ends:["العميل","الراوتر","مزود الخدمة","خادم البث"],ips:["10.0.0.5","10.0.0.1","ISP","198.51.100.9"],
+ goal:"مكالمة صوتية عبر UDP. رتّب ما يحدث من أول حزمة حتى نهاية المكالمة.",
+ msgs:[
+ [0,3,"UDP Datagram #1 (audio)","لا مصافحة ولا انتظار: تُرسل أول عينة صوتية مباشرة مع منفذي المصدر والوجهة وطول الحزمة فقط.","Src Port: 5004|Dst Port: 5004|Length: 172|Checksum: 0x8f2a"],
+ [3,0,"UDP Datagram (reply audio)","يرد الطرف الآخر بصوته فورًا؛ كل حزمة مستقلة تمامًا عن أخواتها.","Src Port: 5004|Length: 172"],
+ [0,3,"UDP Datagram #2","تتوالى العينات كل 20 ميلي ثانية تقريبًا؛ السرعة هنا أهم من الكمال.","Seq (RTP): 102|Timestamp: +160"],
+ [3,0,"UDP Datagram #3 (late)","حزمة تأخرت في الطريق؛ بدل إيقاف المكالمة لإعادتها، يتجاوزها المشغّل ويكمل الصوت بسلاسة.","Seq (RTP): 105|Jitter Buffer: skip"],
+ [0,3,"UDP Datagram (silence)","عند الصمت قد تتوقف الحزم أو تُرسل حزم صغيرة؛ لا توجد آلية إغلاق رسمية في UDP أصلًا.","Length: 60|Payload: comfort noise"]]},
+{id:"dns",n:"DNS",ar:"دليل أسماء الإنترنت",layer:7,port:"53/UDP",icon:"📖",
+ desc:"يترجم أسماء المواقع التي نحفظها إلى عناوين IP تفهمها الشبكة، عبر سلسلة من الخوادم المتعاونة.",
+ ends:["جهازك","الراوتر","محلّل DNS","خوادم الجذر والموثوقة"],ips:["192.168.1.10","192.168.1.1","8.8.8.8","a.root-servers.net"],
+ goal:"تكتب اسم موقع لم تزره من قبل. رتّب رحلة الاستعلام حتى يصلك عنوان IP.",
+ msgs:[
+ [0,2,"Query: example.com A?","يسأل جهازك محلّل DNS (غالبًا 8.8.8.8 أو خادم مزودك): ما عنوان IP لهذا الاسم؟","TXID: 0x4d2a|QNAME: example.com|QTYPE: A|RD: 1"],
+ [2,3,"Query to Root: .com?","المحلّل لا يعرف الجواب بعد، فيسأل خوادم الجذر التي تدلّه على خوادم نطاق .com.","QNAME: example.com|RD: 0"],
+ [3,2,"Referral: use .com TLD","ترد خوادم الجذر بإحالة: «اسأل خوادم .com، فهي تعرف من يدير هذا الاسم».","Authority: com. NS|TTL: 172800"],
+ [2,3,"Query to TLD: example.com?","يسأل المحلّل خادم .com عن example.com تحديدًا.","QNAME: example.com|QTYPE: A"],
+ [3,2,"Referral: ns1.example.com","يحيله خادم .com إلى الخادم الموثوق صاحب السجلات الرسمية للموقع.","Authority: ns1.example.com|Glue: 203.0.113.53"],
+ [2,3,"Query to Authoritative","أخيرًا يسأل المحلّل الخادم الموثوق نفسه، صاحب الجواب النهائي.","QNAME: example.com|RD: 0"],
+ [3,2,"Answer: 203.0.113.10","يجيب الخادم الموثوق بالعنوان مع مدة صلاحية TTL يحتفظ بها المحلّل في ذاكرته.","Answer: 203.0.113.10|TTL: 3600|AA: 1"],
+ [2,0,"Answer to device (cached)","يصل الجواب إلى جهازك، ويخزّنه مؤقتًا؛ الزيارة القادمة ستكون فورية دون هذه الرحلة.","Answer: 203.0.113.10|TTL: 3600"]]},
+{id:"dhcp",n:"DHCP",ar:"توزيع عناوين IP تلقائيًا",layer:7,port:"67-68/UDP",icon:"🎫",
+ desc:"عند اتصال جهازك بالشبكة يمنحه DHCP عنوان IP وبوابة وخادم DNS تلقائيًا عبر أربع خطوات شهيرة DORA.",
+ ends:["جهاز جديد","الراوتر / خادم DHCP","مزود الخدمة","الإنترنت"],ips:["0.0.0.0","192.168.1.1","ISP","—"],
+ goal:"هاتفك يتصل بشبكة واي فاي جديدة. رتّب خطوات DORA الأربع وما بعدها.",
+ msgs:[
+ [0,1,"DHCP Discover (broadcast)","الجهاز بلا عنوان بعد، فيصرخ للجميع: «هل يوجد خادم DHCP هنا؟» من العنوان 0.0.0.0 إلى البث العام.","Src: 0.0.0.0:68|Dst: 255.255.255.255:67|xid: 0x3903"],
+ [1,0,"DHCP Offer","يرد الراوتر بعرض: عنوان مقترح 192.168.1.50 مع قناع الشبكة ومدة الإيجار.","Your IP: 192.168.1.50|Lease: 86400s|Server: 192.168.1.1"],
+ [0,1,"DHCP Request","يقبل الجهاز العرض رسميًا ويطلب تثبيته، معلنًا للجميع اختياره حتى لا تتعارض العروض الأخرى.","Requested IP: 192.168.1.50|Server ID: 192.168.1.1"],
+ [1,0,"DHCP ACK","يؤكد الخادم الإيجار ويرسل الحزمة الكاملة: البوابة الافتراضية وخادم DNS ومدة الصلاحية.","Gateway: 192.168.1.1|DNS: 192.168.1.1|Lease: 24h"],
+ [0,1,"ARP: who has 192.168.1.1?","قبل أول حزمة للإنترنت يحتاج الجهاز عنوان MAC الخاص بالبوابة، فيسأل عنه محليًا.","Target IP: 192.168.1.1|Sender: 192.168.1.50"]]},
+{id:"ip",n:"IP / IPv6",ar:"عناوين وتوجيه الحزم",layer:3,port:"—",icon:"🧭",
+ desc:"قلب الإنترنت: كل حزمة تحمل عنواني مصدر ووجهة، وكل راوتر يقرر القفزة التالية حتى تصل.",
+ ends:["جهازك","راوتر منزلي","راوترات المزود","الخادم"],ips:["192.168.1.10","192.168.1.1","NAT → 45.0.0.8","203.0.113.10"],
+ goal:"حزمة تخرج من بيتك إلى خادم بعيد. رتّب رحلتها عبر الراوترات وNAT.",
+ msgs:[
+ [0,1,"IPv4 Packet → 203.0.113.10","يغلّف جهازك البيانات في حزمة IP: مصدره المحلي، وجهتها الخادم، وعدّاد TTL يحد من عمرها.","Src: 192.168.1.10|Dst: 203.0.113.10|TTL: 64|Protocol: TCP (6)"],
+ [1,2,"NAT rewrite + forward","الراوتر المنزلي يستبدل عنوانك الخاص بعنوانه العام (NAT) ويتذكر التحويل ليعيد الردود إليك.","Src: 45.0.0.8:52001|Dst: 203.0.113.10|TTL: 63"],
+ [2,3,"Routed hop by hop","راوترات المزود تمرر الحزمة قفزة بعد قفزة حسب جداول التوجيه، وينقص TTL عند كل قفزة.","TTL: 57|Next Hop: backbone|DSCP: 0"],
+ [3,2,"Reply packet","يرد الخادم إلى العنوان العام لراوترك، دون أن يعرف شيئًا عن شبكتك الداخلية.","Src: 203.0.113.10|Dst: 45.0.0.8:52001|TTL: 52"],
+ [1,0,"NAT reverse → your device","يتعرف الراوتر على الرد من جدول NAT ويعيده إلى جهازك بعنوانه المحلي الأصلي.","Dst: 192.168.1.10|NAT Table: match ✓"],
+ [0,3,"IPv6 Packet (no NAT)","في IPv6 يحصل جهازك على عنوان عالمي فريد من 128 بت، فلا حاجة لترجمة NAT أصلًا.","Src: 2001:db8::10|Dst: 2001:db8:1::20|Hop Limit: 64"]]},
+{id:"icmp",n:"ICMP",ar:"رسائل التشخيص والبينغ",layer:3,port:"—",icon:"📡",
+ desc:"لغة الشبكة للإبلاغ عن المشاكل: به يعمل ping وتتبع المسار، وبه تخبرك الراوترات أن الوجهة بعيدة المنال.",
+ ends:["جهازك","الراوتر","راوترات الطريق","الهدف"],ips:["192.168.1.10","192.168.1.1","…","8.8.8.8"],
+ goal:"تشغّل ping ثم traceroute لتشخيص اتصالك. رتّب الرسائل.",
+ msgs:[
+ [0,3,"Echo Request (ping)","يرسل جهازك طلب صدى برقم تسلسل وطابع زمني لقياس زمن الذهاب والعودة.","Type: 8|Code: 0|Seq: 1|Data: 32 bytes"],
+ [3,0,"Echo Reply","يرد الهدف فورًا بنفس البيانات؛ الفرق بين الوقتين هو زمن الاستجابة الذي تراه.","Type: 0|Code: 0|Seq: 1|RTT: 23ms"],
+ [0,3,"Echo Request TTL=1","في تتبع المسار تُرسل حزمة بعمر قفزة واحدة فقط لتجبر أول راوتر على كشف نفسه.","Type: 8|TTL: 1"],
+ [1,0,"Time Exceeded (hop 1)","يموت عمر الحزمة عند راوترك المنزلي فيرد برسالة ICMP تعرّف بهويته: هذه هي القفزة الأولى.","Type: 11|Code: 0|From: 192.168.1.1"],
+ [0,3,"Echo Request TTL=2","تُعاد المحاولة بعمر قفزتين لتتجاوز الراوتر الأول وتموت عند الثاني.","Type: 8|TTL: 2"],
+ [2,0,"Time Exceeded (hop 2)","يرد راوتر المزود بدوره، وهكذا تُرسم خريطة الطريق قفزة بعد قفزة حتى الهدف.","Type: 11|Code: 0|From: 10.20.0.1"]]},
+{id:"arp",n:"ARP / Ethernet",ar:"عناوين MAC داخل الشبكة المحلية",layer:2,port:"—",icon:"🔌",
+ desc:"داخل شبكتك المحلية لا يكفي عنوان IP؛ تحتاج عنوان MAC الفعلي، وARP هو من يسأل ويجيب.",
+ ends:["حاسوبك","المبدّل Switch","الراوتر","حاسوب آخر"],ips:["192.168.1.10","—","192.168.1.1","192.168.1.20"],
+ goal:"حاسوبك يريد مراسلة جهاز على نفس الشبكة. رتّب خطوات ARP والإرسال.",
+ msgs:[
+ [0,1,"ARP Request (broadcast)","يسأل حاسوبك الجميع: «من يملك العنوان 192.168.1.20؟ أخبرني بعنوان MAC الخاص بك».","Opcode: 1 (request)|Target IP: 192.168.1.20|Target MAC: 00:00:00:00:00:00"],
+ [3,0,"ARP Reply (unicast)","يرد صاحب العنوان وحده مباشرة: «أنا، وعنواني الفعلي هو هذا»، فيُحفظ في ذاكرة ARP.","Opcode: 2 (reply)|Sender MAC: aa:bb:cc:dd:ee:20"],
+ [0,3,"Ethernet Frame → MAC","الآن تُغلّف البيانات في إطار Ethernet موجه لعنوان MAC الصحيح، فيمرره المبدّل لمنفذ صاحبه فقط.","Dst MAC: aa:bb:cc:dd:ee:20|EtherType: 0x0800 (IPv4)|FCS: ok"],
+ [3,0,"Ethernet Frame (reply)","يرد الجهاز الآخر بإطار مماثل؛ وبعدها تسير المحادثة دون أسئلة ARP جديدة حتى تنتهي الذاكرة.","Src MAC: aa:bb:cc:dd:ee:20|EtherType: 0x0800"]]},
+{id:"wifi",n:"Wi-Fi / WPA3",ar:"الاتصال اللاسلكي الآمن",layer:2,port:"—",icon:"📶",
+ desc:"من اكتشاف الشبكة إلى مصافحة WPA3 الحديثة SAE التي تحمي كلمة المرور من التخمين حتى لو التُقطت الحزم.",
+ ends:["هاتفك","نقطة الوصول AP","الراوتر","الإنترنت"],ips:["—","SSID: HomeNet","192.168.1.1","—"],
+ goal:"هاتفك ينضم لشبكة WPA3. رتّب خطوات الاكتشاف والمصادقة والاتصال.",
+ msgs:[
+ [1,0,"Beacon frames","نقطة الوصول تبث باستمرار إعلانات صغيرة: اسم الشبكة وقناتها وأنواع الأمان المدعومة.","SSID: HomeNet|Channel: 6 (2.4GHz)|Security: WPA3-SAE"],
+ [0,1,"Probe / Authentication (SAE Commit)","يختار هاتفك الشبكة ويبدأ مصافحة SAE: يرسل قيمة ملتزمة مشتقة من كلمة المرور دون كشفها.","Auth Algorithm: SAE|Group: 19 (P-256)"],
+ [1,0,"SAE Commit + Confirm","ترد نقطة الوصول بقيمتها، ويتحقق الطرفان أنهما يعرفان كلمة المرور نفسها دون إرسالها أبدًا.","SAE Confirm: verified|PMK: derived"],
+ [0,1,"Association Request","بعد إثبات الهوية يطلب الهاتف الانضمام رسميًا مع قدراته: السرعات وعرض القناة.","Capabilities: 802.11ax|HT/VHT: supported"],
+ [1,0,"Association Response + 4-Way Handshake","تقبل نقطة الوصول، ثم تُشتق مفاتيح تشفير الجلسة الفعلية التي ستحمي كل إطار لاسلكي.","AID: 3|GTK/PTK: installed|Cipher: AES-CCMP"],
+ [0,1,"DHCP + first data frame","أخيرًا يطلب الهاتف عنوان IP ويبدأ تصفحه، وكل إطاراته مشفرة بمفتاح جلسته وحده.","Frame: Data (encrypted)|PN: 1"]]},
+{id:"smtp",n:"SMTP",ar:"إرسال البريد الإلكتروني",layer:7,port:"587/TCP",icon:"✉️",
+ desc:"بروتوكول إرسال الرسائل بين خوادم البريد: حوار نصي مهذب يبدأ بـ HELO وينتهي بتسليم الرسالة.",
+ ends:["برنامج البريد","راوترك","مزود الخدمة","خادم البريد"],ips:["192.168.1.10","192.168.1.1","ISP","mail.example.com"],
+ goal:"تضغط «إرسال» في بريدك. رتّب حوار SMTP مع الخادم.",
+ msgs:[
+ [3,0,"220 mail.example.com ESMTP","يفتح الخادم الحوار بتحية ورمز 220 أي «جاهز لخدمتك».","Code: 220|Banner: ESMTP ready"],
+ [0,3,"EHLO mydevice","يعرّف برنامجك بنفسه ويطلب قائمة قدرات الخادم الموسعة.","Command: EHLO|Host: mydevice"],
+ [3,0,"250-STARTTLS, AUTH","يرد الخادم بقدراته: يدعم التشفير والمصادقة وحجم رسائل معين.","Extensions: STARTTLS, AUTH LOGIN|Size: 25MB"],
+ [0,3,"STARTTLS → TLS handshake","قبل أي كلمة مرور يُرقّى الاتصال إلى مشفر، حماية لبيانات الدخول والرسالة.","Command: STARTTLS|Then: TLS 1.3"],
+ [0,3,"AUTH + MAIL FROM / RCPT TO","بعد تسجيل الدخول يعلن البرنامج المرسل والمستقبل كظرف بريدي منفصل عن محتوى الرسالة.","MAIL FROM: ahmed@example.com|RCPT TO: friend@example.org"],
+ [0,3,"DATA … message … .","يُرسل نص الرسالة وترويساتها، وتنتهي بنقطة وحيدة على سطر مستقل.","Subject: Hello|Encoding: UTF-8|End: <CRLF>.<CRLF>"],
+ [3,0,"250 OK: queued","يؤكد الخادم الاستلام ويضع الرسالة في طابور التسليم نحو خادم المستقبل.","Code: 250|Queue ID: 4f2a91"]]},
+{id:"ftp",n:"FTP",ar:"نقل الملفات الكلاسيكي",layer:7,port:"21/TCP",icon:"📁",
+ desc:"من أقدم بروتوكولات الإنترنت: قناة أوامر وقناة بيانات منفصلتان لنقل الملفات وتصفح المجلدات.",
+ ends:["عميل FTP","راوترك","مزود الخدمة","خادم الملفات"],ips:["192.168.1.10","192.168.1.1","ISP","ftp.example.com"],
+ goal:"ترفع ملفًا إلى خادم FTP. رتّب الأوامر والردود.",
+ msgs:[
+ [3,0,"220 FTP Server ready","يستقبل الخادم الاتصال على قناة التحكم 21 بتحية جاهزية.","Code: 220|Channel: Control (21)"],
+ [0,3,"USER ahmed / PASS ****","يسجل العميل دخوله؛ لاحظ أن FTP الأصلي يرسل كلمة المرور مكشوفة، ولهذا ظهر FTPS وSFTP.","Command: USER|Password: plaintext ⚠"],
+ [3,0,"230 Login successful","يقبل الخادم الدخول ويفتح جلسة العمل داخل مجلد المستخدم.","Code: 230|Home: /home/ahmed"],
+ [0,3,"PASV (passive mode)","يطلب العميل وضعًا سلبيًا: يفتح الخادم منفذ بيانات مؤقتًا ويخبر العميل برقمه، تجنبًا لمشاكل الجدران النارية.","Command: PASV|Mode: Passive"],
+ [3,0,"227 Entering Passive Mode (…,195,80)","يرد الخادم بعنوانه ومنفذ البيانات مشفرًا كأرقام مفصولة بفواصل.","Data Port: 50000|Code: 227"],
+ [0,3,"STOR report.pdf + data","يعلن العميل اسم الملف ثم يدفع بايتاته عبر قناة البيانات المنفصلة.","Command: STOR report.pdf|Bytes: 204800"],
+ [3,0,"226 Transfer complete","يؤكد الخادم اكتمال النقل على قناة التحكم، ويبقى الاتصال مفتوحًا لأوامر أخرى.","Code: 226|Speed: 2.1 MB/s"]]},
+{id:"ssh",n:"SSH",ar:"التحكم الآمن عن بُعد",layer:7,port:"22/TCP",icon:"🖥️",
+ desc:"قشرة مشفرة للتحكم بالخوادم: تبادل مفاتيح، تحقق من بصمة الخادم، ثم جلسة طرفية محمية بالكامل.",
+ ends:["حاسوبك","راوترك","مزود الخدمة","خادم لينكس"],ips:["192.168.1.10","192.168.1.1","ISP","203.0.113.30"],
+ goal:"تدخل إلى خادمك عبر SSH. رتّب خطوات الاتصال الآمن.",
+ msgs:[
+ [3,0,"SSH-2.0-OpenSSH_9.6","يرسل الطرفان سطر تعريف بالإصدار أولًا ليتفقا على لهجة البروتوكول.","Server Version: SSH-2.0|Software: OpenSSH"],
+ [0,3,"KEXINIT (algorithms)","يتبادل الطرفان قوائم خوارزميات تبادل المفاتيح والتشفير والتكامل المدعومة.","KEX: curve25519|Cipher: aes256-gcm|MAC: integrated"],
+ [3,0,"Host Key + DH reply","يرسل الخادم مفتاحه العام الدائم؛ يقارن حاسوبك بصمته بما حفظه سابقًا ليكشف أي انتحال.","Host Key: ED25519|Fingerprint: SHA256:…"],
+ [0,3,"New Keys (encrypted from now)","تُفعّل مفاتيح الجلسة، وكل ما يلي — بما فيه كلمة المرور — يسافر مشفرًا.","Encryption: ON|Session Keys: derived"],
+ [0,3,"Auth: publickey signature","يثبت حاسوبك امتلاكه المفتاح الخاص بتوقيع تحدٍّ، دون إرسال المفتاح نفسه أبدًا.","Method: publickey|Key: id_ed25519"],
+ [3,0,"Auth success + shell channel","يفتح الخادم قناة طرفية تفاعلية؛ كل ضغطة زر وكل سطر ناتج يمر مشفرًا.","Channel: session|PTY: xterm-256color"]]},
+{id:"bgp",n:"BGP",ar:"بروتوكول توجيه الإنترنت العالمي",layer:7,port:"179/TCP",icon:"🌍",
+ desc:"اللغة التي تتفق بها شبكات العالم على الطرق: كل نظام مستقل يعلن عناوينه ويختار أفضل مسار.",
+ ends:["راوتر مزودك","شبكة إقليمية","نقطة تبادل IXP","شبكة عالمية"],ips:["AS64500","AS64501","IXP","AS15169"],
+ goal:"شبكتان تتبادلان الطرق عبر BGP. رتّب رسائل الجلسة والإعلانات.",
+ msgs:[
+ [0,3,"TCP SYN → 179","يعمل BGP فوق TCP لضمان وصول الإعلانات، فيبدأ بفتح اتصال موثوق بين الراوترين.","Dst Port: 179|Transport: TCP"],
+ [0,3,"OPEN (AS64500, hold 180)","يعرّف كل راوتر برقم نظامه المستقل AS ومهلة الانتظار قبل اعتبار الجار ميتًا.","My AS: 64500|Hold Time: 180s|Router ID: 1.1.1.1"],
+ [3,0,"OPEN + KEEPALIVE","يرد الجار بتعريفه ثم رسالة نبض تؤكد قبول الجلسة وبدء تبادل الطرق.","Peer AS: 15169|State: Established"],
+ [0,3,"UPDATE: 45.0.0.0/24 via AS64500","يعلن راوترك عن شبكاته: «للوصول إلى هذه العناوين مرّوا بي»، مع مسار الأنظمة التي عبرها الإعلان.","Prefix: 45.0.0.0/24|AS Path: 64500|Next Hop: 1.1.1.1"],
+ [3,0,"UPDATE: best paths","يرسل الجار بدوره أفضل طرقه لآلاف الشبكات، فيبني كل راوتر خريطة الإنترنت من وجهة نظره.","Prefixes: 900k+|AS Path: 15169 …"],
+ [0,3,"KEEPALIVE (periodic)","نبضات دورية خفيفة تبقي الجلسة حية؛ انقطاعها يعني سحب كل طرق ذلك الجار فورًا.","Type: KEEPALIVE|Interval: 60s"]]},
+{id:"quic",n:"QUIC / HTTP/3",ar:"الويب الحديث فوق UDP",layer:4,port:"443/UDP",icon:"🚀",
+ desc:"نقل حديث من جوجل يجمع سرعة UDP وموثوقية TCP وتشفير TLS في مصافحة واحدة أسرع.",
+ ends:["المتصفح","الراوتر","مزود الخدمة","خادم HTTP/3"],ips:["192.168.1.10","192.168.1.1","ISP","203.0.113.40"],
+ goal:"متصفحك يفتح موقع HTTP/3. رتّب مصافحة QUIC والطلب.",
+ msgs:[
+ [0,3,"QUIC Initial (ClientHello)","أول حزمة UDP تحمل بداية مصافحة TLS مدمجة، فلا ننتظر مصافحة TCP منفصلة أصلًا.","Packet: Initial|Version: QUIC v1|DCID: random"],
+ [3,0,"Initial + Handshake (ServerHello)","يرد الخادم ويكمل التفاوض التشفيري في جولة واحدة تقريبًا بدل جولتين أو ثلاث.","Crypto: TLS 1.3|ALPN: h3"],
+ [0,3,"Handshake Finished + GET (0-RTT)","عند إعادة الاتصال بموقع معروف يمكن إرسال الطلب مع أول حزمة قبل اكتمال المصافحة.","0-RTT: enabled|Stream: 0|Method: GET"],
+ [3,0,"HTTP/3 HEADERS + DATA","يرد الخادم بترويسات مضغوطة QPACK ثم جسم الصفحة على تيار مستقل.","Status: 200|QPACK: compressed"],
+ [0,3,"ACK + MAX_DATA (flow control)","تأكيدات ونوافذ تدفق لكل تيار على حدة، فلا يعطّل ملف بطيء بقية عناصر الصفحة.","Stream Flow: per-stream|ACK Delay: low"]]},
+{id:"websocket",n:"WebSocket",ar:"قناة حية ثنائية الاتجاه",layer:7,port:"80/443 TCP",icon:"🔌",
+ desc:"يبدأ كطلب HTTP ثم يترقى إلى قناة مفتوحة يتبادل فيها الطرفان الرسائل فورًا، أساس الدردشة الحية.",
+ ends:["المتصفح","الراوتر","مزود الخدمة","خادم الدردشة"],ips:["192.168.1.10","192.168.1.1","ISP","203.0.113.50"],
+ goal:"تفتح تطبيق دردشة حي. رتّب الترقية وتبادل الرسائل.",
+ msgs:[
+ [0,3,"GET /chat Upgrade: websocket","يطلب المتصفح ترقية الاتصال من HTTP إلى WebSocket مع مفتاح تحقق عشوائي.","Upgrade: websocket|Sec-WebSocket-Key: dGhl…|Version: 13"],
+ [3,0,"101 Switching Protocols","يوافق الخادم برمز 101، ومن هذه اللحظة لم يعد الاتصال HTTP بل قناة رسائل حية.","Status: 101|Sec-WebSocket-Accept: s3pP…"],
+ [0,3,"Text Frame: {\"msg\":\"سلام\"}","ترسل رسالتك في إطار صغير مقنّع، دون ترويسات HTTP الثقيلة في كل مرة.","Opcode: 1 (text)|Mask: on|Payload: 18B"],
+ [3,0,"Text Frame: {\"msg\":\"أهلًا\"}","يصل رد الطرف الآخر فورًا بمبادرة من الخادم، دون أن تطلب أو تحدّث الصفحة.","Opcode: 1 (text)|Mask: off"],
+ [3,0,"Ping frame","يرسل الخادم نبضات دورية للتأكد أن الاتصال حي رغم صمت المستخدم.","Opcode: 9 (ping)"],
+ [0,3,"Pong + Close frame","يرد المتصفح بالنبض، وعند إغلاق التبويب يرسل إطار إغلاق مهذبًا برمز سبب.","Opcode: 10 (pong)|Close Code: 1000"]]},
+{id:"wireguard",n:"WireGuard",ar:"شبكة خاصة سريعة وبسيطة",layer:3,port:"51820/UDP",icon:"🛡️",
+ desc:"VPN حديث خفيف: مفاتيح ثابتة، مصافحة من رسالتين، وتشفير لكل حزمة تمر في النفق.",
+ ends:["جهازك","راوترك","مزود الخدمة","خادم VPN"],ips:["10.8.0.2","192.168.1.1","ISP","203.0.113.60"],
+ goal:"تشغّل WireGuard. رتّب المصافحة ومرور حزمك داخل النفق.",
+ msgs:[
+ [0,3,"Handshake Initiation","يرسل جهازك رسالة بدء مشفرة جزئيًا بمفتاح الخادم العام، تعرّف بهويتك دون كشفها للمتنصتين.","Type: 1|Sender Index: 7|Ephemeral Key: …"],
+ [3,0,"Handshake Response","يرد الخادم، ويشتق الطرفان مفاتيح جلسة جديدة؛ انتهت المصافحة كلها في رسالتين.","Type: 2|Receiver Index: 7|Keys: derived"],
+ [0,3,"Encrypted IP packet (in tunnel)","حزمتك الأصلية كاملة تُغلّف وتشفر داخل حزمة UDP؛ المزود يرى اتصالًا واحدًا مبهمًا فقط.","Type: 4 (data)|Counter: 1|Inner: 10.8.0.2 → web"],
+ [3,0,"Encrypted reply","يرد الخادم بالمثل بعد جلب الصفحة نيابة عنك، فيظهر للمواقع عنوانه هو لا عنوانك.","Type: 4 (data)|Counter: 1"],
+ [0,3,"Persistent Keepalive","نبضات فارغة دورية عند الحاجة تبقي ثقب NAT مفتوحًا ليصلك الرد دائمًا.","Keepalive: 25s|Payload: empty"]]},
+{id:"radius",n:"RADIUS",ar:"مصادقة الشبكات والمشتركين",layer:7,port:"1812/UDP",icon:"🔐",
+ desc:"حارس بوابات الشبكات: يتحقق من اسم المستخدم وكلمة المرور ويقرر صلاحيات المشترك ويحاسب استهلاكه.",
+ ends:["المشترك","نقطة الوصول / NAS","مزود الخدمة","خادم RADIUS"],ips:["—","NAS 10.0.0.1","ISP","10.0.0.10"],
+ goal:"مشترك يسجل دخوله لشبكة مزود. رتّب رسائل المصادقة والمحاسبة.",
+ msgs:[
+ [0,1,"Login request (username/password)","يدخل المشترك بياناته عند نقطة الوصول أو بوابة تسجيل الدخول.","User: ahmed|NAS Port: wlan0"],
+ [1,3,"Access-Request","ترسل نقطة الوصول طلب تحقق إلى خادم RADIUS، وكلمة المرور محمية بسر مشترك بينهما.","Code: 1|User-Name: ahmed|NAS-IP: 10.0.0.1"],
+ [3,1,"Access-Challenge (optional OTP)","قد يطلب الخادم خطوة إضافية كرمز تحقق قبل القرار النهائي.","Code: 11|State: pending-otp"],
+ [3,1,"Access-Accept + attributes","يقبل الخادم ويُرفق صلاحيات المشترك: سرعته القصوى ومدة جلسته وعنوانه المخصص.","Code: 2|Rate Limit: 20Mbps|Session Timeout: 86400"],
+ [1,3,"Accounting-Start","تُعلم نقطة الوصول الخادم ببدء الجلسة لبدء عدّ الوقت والبيانات.","Code: 4|Acct Status: Start"],
+ [1,3,"Accounting-Stop (usage)","عند قطع الاتصال تُرسل المحاسبة النهائية: كم استهلك المشترك وكم بقي متصلًا.","Acct Input: 1.2GB|Output: 340MB|Time: 3h"]]},
+{id:"ntp",n:"NTP",ar:"مزامنة وقت الأجهزة",layer:7,port:"123/UDP",icon:"🕐",
+ desc:"يضبط ساعات الأجهزة على أجزاء من الثانية بقياس زمن الذهاب والعودة وتصحيح انحراف الساعة تدريجيًا.",
+ ends:["جهازك","الراوتر","مزود الخدمة","خادم وقت"],ips:["192.168.1.10","192.168.1.1","ISP","time.example.com"],
+ goal:"هاتفك يزامن وقته تلقائيًا. رتّب تبادل الطوابع الزمنية والتصحيح.",
+ msgs:[
+ [0,3,"NTP Request (T1)","يرسل جهازك طلبًا مسجلًا لحظة الإرسال T1 بدقة عالية.","Mode: client (3)|Stratum: 0|T1: 12:00:00.000"],
+ [3,0,"NTP Response (T2, T3)","يرد الخادم بلحظة استلامه الطلب T2 ولحظة إرساله الرد T3 من ساعته المرجعية.","Mode: server (4)|Stratum: 2|T2/T3: stamped"],
+ [0,0,"Compute offset & delay","يحسب الجهاز فرق ساعته عن الخادم مع خصم نصف زمن الرحلة، فيعرف خطأه الحقيقي.","Offset: +0.842s|Delay: 36ms"],
+ [0,0,"Slew clock gradually","بدل قفزة مفاجئة تُسرَّع الساعة أو تُبطأ تدريجيًا حتى تستقيم، حتى لا تتعطل التطبيقات.","Adjustment: slew|Rate: 500ppm max"],
+ [0,3,"Periodic re-sync","تتكرر المزامنة كل فترة لتعويض انحراف الساعة الطبيعي مع مرور الأيام.","Poll: 1024s|Jitter: 1.2ms"]]},
+{id:"sip",n:"SIP / WebRTC",ar:"مكالمات الصوت والفيديو",layer:7,port:"5060/UDP",icon:"📞",
+ desc:"SIP يدير إعداد المكالمة وإنهاءها، بينما تحمل حزم RTP الصوت نفسه؛ وفي WebRTC يحدث كل هذا داخل المتصفح.",
+ ends:["هاتفك","الراوتر","خادم SIP","هاتف الطرف الآخر"],ips:["192.168.1.10","192.168.1.1","sip.example.com","198.51.100.20"],
+ goal:"تتصل بصديقك صوتيًا عبر الإنترنت. رتّب إعداد المكالمة وتدفق الصوت.",
+ msgs:[
+ [0,2,"INVITE sip:friend@…","يبدأ هاتفك المكالمة بدعوة تحمل وصف الوسائط SDP: الترميزات الصوتية المدعومة ومنافذها.","Method: INVITE|SDP: opus/48000|Call-ID: a84b"],
+ [2,3,"INVITE forwarded","يمرر خادم SIP الدعوة إلى هاتف صديقك أينما كان مسجلًا الآن.","Via: SIP/2.0/UDP|Max-Forwards: 69"],
+ [3,0,"180 Ringing","يرن هاتف الطرف الآخر، ويصلك إشعار بأن الاتصال يرن فعلًا لا أنه ضاع.","Status: 180 Ringing"],
+ [3,0,"200 OK + SDP answer","يرد صديقك ويختار ترميزًا مشتركًا، فتتفق النهايتان على كيفية تبادل الصوت.","Status: 200 OK|Codec: opus|Port: 5004"],
+ [0,3,"ACK","يؤكد هاتفك قبول الرد، وتبدأ المكالمة رسميًا من هذه اللحظة.","Method: ACK|Dialog: confirmed"],
+ [0,3,"RTP audio stream (UDP)","يتدفق الصوت نفسه في حزم RTP صغيرة سريعة مباشرة، خارج سيطرة SIP تمامًا.","Payload: opus|Seq: 1001|SSRC: 0x51f"],
+ [3,0,"BYE → 200 OK","ينهي أحد الطرفين المكالمة برسالة BYE ويؤكدها الآخر، ويتوقف تدفق الصوت.","Method: BYE|Duration: 05:32"]]}
+];
+
+/* ============ الحالة ============ */
+var state={proto:PROTOS[0],step:0,playing:false,speed:1,view:"net",done:{},filter:"all",query:"",
+           examProto:PROTOS[2],examPool:[],examAnswer:[],examChecked:false,best:{}};
+var $=function(id){return document.getElementById(id)};
+var arNum=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})};
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3200);}
+
+/* ============ الفهرس ============ */
+function buildChips(){
+  var chips=[["all","كل الطبقات"]].concat(Object.keys(LAYERS).map(function(l){return [l,"L"+l+" "+LAYERS[l]]}));
+  $("layerChips").innerHTML=chips.map(function(c){
+    return '<button class="chip'+(state.filter===c[0]?" on":"")+'" data-filter="'+c[0]+'">'+c[1]+"</button>"}).join("");
+  Array.prototype.forEach.call($("layerChips").children,function(b){
+    b.onclick=function(){state.filter=b.dataset.filter;buildChips();buildCatalog()};});
+}
+function buildCatalog(){
+  var q=state.query.trim().toLowerCase(),html="",any=false;
+  Object.keys(LAYERS).sort().forEach(function(layer){
+    var items=PROTOS.filter(function(p){return p.layer==layer &&
+      (state.filter==="all"||state.filter==layer) &&
+      (!q||(p.n+" "+p.ar+" "+p.desc).toLowerCase().indexOf(q)>-1)});
+    if(!items.length)return;any=true;
+    var doneInLayer=items.filter(function(p){return state.done[p.id]}).length;
+    html+='<div class="layer-title"><span class="tag">OSI L'+layer+'</span><h3>'+LAYERS[layer]+
+      '</h3><div class="bar mini-bar"><i style="width:'+(items.length?doneInLayer/items.length*100:0)+'%"></i></div>'+
+      '<span class="mono" style="color:var(--dim)">'+doneInLayer+"/"+items.length+"</span></div><div class=\"grid\">";
+    html+=items.map(function(p){
+      return '<button class="card'+(state.proto.id===p.id?" active":"")+'" data-proto="'+p.id+'">'+
+      '<div class="row"><span style="font-size:1.5rem">'+p.icon+'</span><span class="pname">'+p.n+'</span>'+
+      '<span class="port">'+p.port+'</span></div><h4>'+p.ar+'</h4><p>'+p.desc+'</p>'+
+      '<div class="foot"><span>'+arNum(p.msgs.length)+' حزم مشروحة</span>'+
+      (state.done[p.id]?'<span class="done-mark">✔ أُكمل</span>':'<span>🔓 مجاني</span>')+"</div></button>"}).join("");
+    html+="</div>";
+  });
+  $("catalogBody").innerHTML=any?html:'<div class="empty">لا توجد بروتوكولات مطابقة لبحثك — جرّب كلمة أخرى أو أعد ضبط التصفية.</div>';
+  Array.prototype.forEach.call(document.querySelectorAll("[data-proto]"),function(b){
+    b.onclick=function(){openLesson(b.dataset.proto,true)};});
+  updateProgress();
+}
+function updateProgress(){
+  var done=Object.keys(state.done).length,total=PROTOS.length;
+  $("overallBar").style.width=(done/total*100)+"%";
+  $("overallBarWrap").setAttribute("aria-valuenow",Math.round(done/total*100));
+  $("overallText").textContent=done+" / "+total;
+  $("statDone").textContent=arNum(Math.round(done/total*100))+"٪";
+}
+
+/* ============ الدرس والمحاكاة ============ */
+var NODE_POS=[[11,52],[37,30],[63,66],[89,34]];
+var NODE_ICONS=["💻","📶","☁️","🖥️"];
+var animId=null,animStart=null;
+function routeFor(m){var a=m[0],b=m[1],r=[],i;
+  if(a===b)return[a];
+  if(a<b)for(i=a;i<=b;i++)r.push(i);else for(i=a;i>=b;i--)r.push(i);return r;}
+function openLesson(id,scroll){
+  state.proto=PROTOS.filter(function(p){return p.id===id})[0];
+  state.step=0;stopPlay();renderLesson();buildCatalog();
+  if(scroll)$("lesson").scrollIntoView({behavior:"smooth"});
+}
+function renderLesson(){
+  var p=state.proto;
+  $("lesName").textContent=p.n;$("lesTitle").textContent=p.ar;$("lesDesc").textContent=p.desc;
+  $("lesLayer").textContent="OSI L"+p.layer+" — "+LAYERS[p.layer];
+  $("lesPort").textContent=p.port;$("lesSteps").textContent=arNum(p.msgs.length)+" خطوات";
+  /* العقد */
+  $("nodes").innerHTML=p.ends.map(function(name,i){
+    return '<div class="node" id="node'+i+'" style="left:'+NODE_POS[i][0]+"%;top:"+NODE_POS[i][1]+'%">'+
+      '<div class="box">'+NODE_ICONS[i]+"</div><b>"+name+"</b><small>"+p.ips[i]+"</small></div>"}).join("");
+  /* الأسلاك */
+  var pts=NODE_POS.map(function(n){return n[0]+","+n[1]}).join(" ");
+  $("wires").setAttribute("viewBox","0 0 100 100");
+  $("wires").innerHTML='<polyline points="'+pts+'" fill="none" stroke="rgba(20,224,184,.45)" stroke-width="0.55" stroke-dasharray="1.6 1.2"/>'+
+    NODE_POS.map(function(n){return '<circle cx="'+n[0]+'" cy="'+n[1]+'" r="0.9" fill="#ffb020"/>'}).join("");
+  /* المقاطع */
+  $("segments").innerHTML=p.msgs.map(function(_,i){return '<i data-seg="'+i+'" title="الخطوة '+(i+1)+'"></i>'}).join("");
+  Array.prototype.forEach.call($("segments").children,function(s){
+    s.onclick=function(){goStep(+s.dataset.seg)};});
+  renderSeq();renderPacketList();goStep(0);
+}
+function renderSeq(){
+  var p=state.proto,html='<div class="seq-cols">'+p.ends.map(function(e){return "<span>"+e+"</span>"}).join("")+"</div>";
+  p.msgs.forEach(function(m,i){
+    var x1=NODE_POS[m[0]][0],x2=NODE_POS[m[1]][0];
+    if(m[0]===m[1]){x1-=6;x2+=6;}
+    var left=Math.min(x1,x2),width=Math.abs(x2-x1),dir=x2>=x1?"r":"l";
+    html+='<div class="seq-row'+(i===state.step?" sel":"")+'" data-seq="'+i+'"><button aria-label="الخطوة '+(i+1)+": "+m[2]+'">'+
+      '<span class="seq-label" style="left:'+((x1+x2)/2)+'%">'+(i+1)+". "+m[2]+"</span>"+
+      '<span class="seq-line '+dir+'" style="left:'+left+"%;width:"+width+'%"></span></button></div>';
+  });
+  $("seqView").innerHTML=html;
+  Array.prototype.forEach.call($("seqView").querySelectorAll("[data-seq]"),function(r){
+    r.querySelector("button").onclick=function(){goStep(+r.dataset.seq)};});
+}
+function renderPacketList(){
+  var p=state.proto;
+  $("pktList").innerHTML=p.msgs.map(function(m,i){
+    var arrow=m[0]===m[1]?"↻":(m[1]>m[0]?"←":"→");
+    return '<button class="pkt'+(i===state.step?" sel":"")+'" data-pkt="'+i+'">'+
+      '<span class="num">#'+(i+1)+'</span><span class="dir">'+arrow+'</span>'+
+      '<span class="lab">'+m[2]+'</span><span class="who">'+p.ends[m[0]]+" ← "+p.ends[m[1]]+"</span></button>"}).join("");
+  Array.prototype.forEach.call($("pktList").children,function(b){
+    b.onclick=function(){goStep(+b.dataset.pkt)};});
+}
+function goStep(i){
+  var p=state.proto;
+  state.step=Math.max(0,Math.min(p.msgs.length-1,i));
+  var m=p.msgs[state.step];
+  $("stepK").textContent="STEP "+(state.step+1)+" / "+p.msgs.length;
+  $("stepTitle").innerHTML='<span class="mono">'+m[2]+"</span>";
+  $("stepText").textContent=m[3];
+  Array.prototype.forEach.call($("segments").children,function(s,j){
+    s.className=j<state.step?"done":(j===state.step?"now":"")});
+  Array.prototype.forEach.call($("pktList").children,function(b,j){
+    b.classList.toggle("sel",j===state.step)});
+  Array.prototype.forEach.call($("seqView").querySelectorAll("[data-seq]"),function(r,j){
+    r.classList.toggle("sel",j===state.step)});
+  for(var n=0;n<4;n++){var el=$("node"+n);if(el)el.classList.toggle("hot",n===m[0]||n===m[1]);}
+  renderInspector(m);
+  animatePacket(m);
+  if(state.step===p.msgs.length-1&&!state.done[p.id]){
+    state.done[p.id]=true;buildCatalog();
+    toast("🎉 أحسنت! أكملت درس "+p.n+" — جرّب اختباره في الأسفل");
+  }
+}
+function animatePacket(m){
+  cancelAnimationFrame(animId);
+  var stage=$("stage"),dot=$("packetDot"),tag=$("packetTag");
+  var route=routeFor(m),W=stage.clientWidth,H=stage.clientHeight;
+  var pts=route.map(function(n){return [NODE_POS[n][0]/100*W,NODE_POS[n][1]/100*H]});
+  if(pts.length===1)pts.push([pts[0][0]+70,pts[0][1]-46],[pts[0][0],pts[0][1]]);
+  var segs=[],total=0,i;
+  for(i=0;i<pts.length-1;i++){var d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);segs.push(d);total+=d;}
+  tag.textContent=m[2];dot.style.opacity=1;tag.style.opacity=1;
+  var dur=Math.max(650,1500/state.speed)*(route.length>2?1.25:0.8);
+  animStart=null;
+  function frame(ts){
+    if(!animStart)animStart=ts;
+    var t=Math.min(1,(ts-animStart)/dur),dist=t*total,x=pts[0][0],y=pts[0][1],acc=0;
+    for(var j=0;j<segs.length;j++){
+      if(dist<=acc+segs[j]||j===segs.length-1){
+        var f=segs[j]?Math.min(1,(dist-acc)/segs[j]):1;
+        x=pts[j][0]+(pts[j+1][0]-pts[j][0])*f;y=pts[j][1]+(pts[j+1][1]-pts[j][1])*f;break;}
+      acc+=segs[j];
+    }
+    dot.style.left=x+"px";dot.style.top=y+"px";
+    tag.style.left=x+"px";tag.style.top=y+"px";
+    if(t<1)animId=requestAnimationFrame(frame);
+    else if(state.playing){
+      setTimeout(function(){
+        if(!state.playing)return;
+        if(state.step<state.proto.msgs.length-1)goStep(state.step+1);
+        else stopPlay();
+      },650/state.speed);
+    }
+  }
+  animId=requestAnimationFrame(frame);
+}
+function stopPlay(){state.playing=false;$("btnPlay").textContent="▶";$("btnPlay").setAttribute("aria-label","تشغيل");}
+function togglePlay(){
+  if(state.playing){stopPlay();return;}
+  if(state.step>=state.proto.msgs.length-1)state.step=0;
+  state.playing=true;$("btnPlay").textContent="⏸";$("btnPlay").setAttribute("aria-label","إيقاف مؤقت");
+  goStep(state.step);
+}
+
+/* ============ مفتش الحزمة والهيكس ============ */
+function packetBytes(m){
+  var text=m[2]+" | "+m[4].replace(/\|/g," | ");
+  var bytes=[],i;
+  for(i=0;i<text.length;i++){var c=text.charCodeAt(i);bytes.push(c<128?c:(c%94)+33);}
+  while(bytes.length%8)bytes.push(0);
+  return bytes.slice(0,64);
+}
+function renderInspector(m){
+  var fields=m[4].split("|").map(function(f){
+    var idx=f.indexOf(":");return idx>-1?[f.slice(0,idx).trim(),f.slice(idx+1).trim()]:[f,""]});
+  var bytes=packetBytes(m);
+  var per=Math.max(1,Math.floor(bytes.length/fields.length));
+  var ranges=fields.map(function(_,i){
+    return [i*per, i===fields.length-1?bytes.length:(i+1)*per]});
+  $("fields").innerHTML=fields.map(function(f,i){
+    return '<button class="field-row" data-field="'+i+'"><span class="fname">'+f[0]+
+      '</span><span class="fval">'+f[1]+"</span></button>"}).join("");
+  var hex="";
+  for(var r=0;r<bytes.length;r+=8){
+    hex+='<div><span class="off">'+("0000"+r.toString(16)).slice(-4)+"  </span>";
+    var asc="";
+    for(var c=0;c<8;c++){
+      var b=bytes[r+c];
+      hex+='<span class="b" data-byte="'+(r+c)+'">'+("0"+b.toString(16)).slice(-2)+"</span> ";
+      asc+=(b>=33&&b<127)?String.fromCharCode(b).replace(/</g,"&lt;"):".";
+    }
+    hex+=' <span class="asc">|'+asc+"|</span></div>";
+  }
+  $("hexdump").innerHTML=hex;
+  function highlight(fieldIdx){
+    Array.prototype.forEach.call($("fields").children,function(el,j){
+      el.classList.toggle("hl",j===fieldIdx)});
+    Array.prototype.forEach.call($("hexdump").querySelectorAll(".b"),function(el){
+      var idx=+el.dataset.byte;
+      el.classList.toggle("hl",fieldIdx>-1&&idx>=ranges[fieldIdx][0]&&idx<ranges[fieldIdx][1])});
+  }
+  Array.prototype.forEach.call($("fields").children,function(el,i){
+    el.onmouseenter=function(){highlight(i)};
+    el.onclick=function(){highlight(i)};
+    el.onmouseleave=function(){highlight(-1)};
+  });
+  Array.prototype.forEach.call($("hexdump").querySelectorAll(".b"),function(el){
+    el.onmouseenter=function(){
+      var idx=+el.dataset.byte;
+      for(var i=0;i<ranges.length;i++)if(idx>=ranges[i][0]&&idx<ranges[i][1]){highlight(i);return;}
+    };
+    el.onmouseleave=function(){highlight(-1)};
+  });
+  highlight(0);
+}
+
+/* ============ الاختبار ============ */
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startExam(proto){
+  state.examProto=proto;state.examAnswer=[];state.examChecked=false;
+  var order=shuffle(proto.msgs.map(function(_,i){return i}));
+  if(order.every(function(v,i){return v===i})&&order.length>1)order.reverse();
+  state.examPool=order;
+  $("examSel").value=proto.id;
+  $("scenarioText").innerHTML="<strong style='color:var(--amber)'>السيناريو:</strong> "+proto.goal+
+    ' <span class="mono" style="color:var(--teal)">'+proto.n+"</span>";
+  $("examResult").className="result";$("examResult").innerHTML="";
+  renderExam();
+}
+function renderExam(){
+  var p=state.examProto;
+  $("pool").innerHTML=state.examPool.map(function(mi){
+    var used=state.examAnswer.indexOf(mi)>-1;
+    return '<button data-pool="'+mi+'" '+(used||state.examChecked?"disabled":"")+">"+p.msgs[mi][2]+"</button>"}).join("");
+  Array.prototype.forEach.call($("pool").children,function(b){
+    b.onclick=function(){state.examAnswer.push(+b.dataset.pool);renderExam()};});
+  $("answerEmpty").style.display=state.examAnswer.length?"none":"block";
+  $("answer").innerHTML=state.examAnswer.map(function(mi,i){
+    var cls="";
+    if(state.examChecked)cls=mi===i?"ok":"bad";
+    return '<li class="'+cls+'"><span>'+p.msgs[mi][2]+"</span>"+
+      (state.examChecked?(mi===i?'<span style="margin-inline-start:auto">✔</span>':'<span style="margin-inline-start:auto">✘</span>')
+        :'<button class="rm" data-rm="'+i+'" aria-label="إزالة هذه الرسالة">✕</button>')+"</li>"}).join("");
+  Array.prototype.forEach.call($("answer").querySelectorAll("[data-rm]"),function(b){
+    b.onclick=function(){state.examAnswer.splice(+b.dataset.rm,1);renderExam()};});
+  var best=state.best[p.id];
+  $("bestScore").textContent="أفضل نتيجة في "+p.n+": "+(best==null?"—":arNum(best)+"٪");
+}
+function checkExam(){
+  var p=state.examProto;
+  if(state.examAnswer.length<p.msgs.length){
+    toast("🧩 أكمل ترتيب كل الرسائل أولًا ("+arNum(state.examAnswer.length)+" من "+arNum(p.msgs.length)+")");return;}
+  state.examChecked=true;
+  var correct=state.examAnswer.filter(function(mi,i){return mi===i}).length;
+  var score=Math.round(correct/p.msgs.length*100);
+  if(state.best[p.id]==null||score>state.best[p.id])state.best[p.id]=score;
+  if(score===100&&!state.done[p.id]){state.done[p.id]=true;buildCatalog();}
+  var verdict=score===100?"🏆 ممتاز! تسلسل مثالي كمهندس شبكات محترف.":
+    score>=70?"👏 جيد جدًا! راجع الخطوات المظللة بالأحمر بالأسفل.":
+    score>=40?"💪 بداية طيبة — أعد الدرس ثم حاول مرة أخرى.":"🌱 لا بأس، كل خبير بدأ من هنا. شاهد الدرس وحاول مجددًا.";
+  $("examResult").innerHTML='<div class="big">نتيجتك: '+arNum(score)+'٪ <span style="color:var(--dim);font-size:1rem">('+
+    arNum(correct)+" من "+arNum(p.msgs.length)+' في مكانها الصحيح)</span></div><p style="color:var(--muted);margin:4px 0 0">'+verdict+"</p>"+
+    '<ol class="explain-list">'+p.msgs.map(function(m){
+      return '<li><span class="mono">'+m[2]+"</span> — "+m[3]+"</li>"}).join("")+"</ol>"+
+    '<div class="exam-actions"><button class="btn primary" id="btnRetry" type="button">🔁 حاول مرة أخرى</button>'+
+    '<button class="btn" id="btnStudy" type="button">🎬 راجع درس '+p.n+"</button></div>";
+  $("examResult").className="result show";
+  $("btnRetry").onclick=function(){startExam(p)};
+  $("btnStudy").onclick=function(){openLesson(p.id,true)};
+  renderExam();
+  toast(score===100?"🏆 نتيجة كاملة في اختبار "+p.n+"!":"نتيجتك "+arNum(score)+"٪ في اختبار "+p.n);
+}
+
+/* ============ الربط والتهيئة ============ */
+$("searchInput").addEventListener("input",function(e){state.query=e.target.value;buildCatalog()});
+$("btnPlay").onclick=togglePlay;
+$("btnNext").onclick=function(){stopPlay();goStep(state.step+1)};
+$("btnPrev").onclick=function(){stopPlay();goStep(state.step-1)};
+$("btnRestart").onclick=function(){stopPlay();goStep(0)};
+$("speedSel").onchange=function(e){state.speed=+e.target.value;animatePacket(state.proto.msgs[state.step])};
+$("tabNet").onclick=function(){setView("net")};
+$("tabSeq").onclick=function(){setView("seq")};
+function setView(v){
+  state.view=v;
+  $("stage").style.display=v==="net"?"block":"none";
+  $("seqView").classList.toggle("show",v==="seq");
+  $("tabNet").classList.toggle("on",v==="net");$("tabSeq").classList.toggle("on",v==="seq");
+  $("tabNet").setAttribute("aria-selected",v==="net");$("tabSeq").setAttribute("aria-selected",v==="seq");
+  if(v==="net")animatePacket(state.proto.msgs[state.step]);
+}
+$("examSel").innerHTML=PROTOS.map(function(p){
+  return '<option value="'+p.id+'">'+p.n+" — "+p.ar+"</option>"}).join("");
+$("examSel").onchange=function(e){
+  startExam(PROTOS.filter(function(p){return p.id===e.target.value})[0])};
+$("btnShuffle").onclick=function(){
+  var p;do{p=PROTOS[Math.floor(Math.random()*PROTOS.length)]}while(p.id===state.examProto.id);
+  startExam(p);toast("🎲 سيناريو جديد: "+p.n)};
+$("btnCheck").onclick=checkExam;
+$("btnUndo").onclick=function(){if(!state.examChecked){state.examAnswer.pop();renderExam()}};
+$("btnExamReset").onclick=function(){startExam(state.examProto)};
+document.addEventListener("keydown",function(e){
+  var tag=(e.target.tagName||"").toLowerCase();
+  if(tag==="input"||tag==="select"||tag==="textarea")return;
+  if(e.code==="Space"){e.preventDefault();togglePlay();}
+  else if(e.key==="ArrowLeft"){stopPlay();goStep(state.step+1);}
+  else if(e.key==="ArrowRight"){stopPlay();goStep(state.step-1);}
+  else if(e.key==="/"){e.preventDefault();$("searchInput").focus();
+    $("catalog").scrollIntoView({behavior:"smooth"});}
+  else if(e.key==="e"||e.key==="E"){$("exam").scrollIntoView({behavior:"smooth"});}
+  else if(e.key==="r"||e.key==="R"){stopPlay();goStep(0);}
+});
+window.addEventListener("resize",function(){
+  if(state.view==="net")animatePacket(state.proto.msgs[state.step])});
+$("statProtos").textContent=arNum(PROTOS.length);
+$("statPackets").textContent=arNum(PROTOS.reduce(function(s,p){return s+p.msgs.length},0));
+buildChips();buildCatalog();renderLesson();startExam(PROTOS[2]);
+</script>
+</body>
+</html>
